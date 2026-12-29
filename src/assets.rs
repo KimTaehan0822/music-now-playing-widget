@@ -5,7 +5,7 @@ macro_rules! assets {
         /// The file and its content type.
         pub fn get(name: &str) -> Option<(&'static [u8], &'static str)> {
             match name {
-                $($name => Some((include_bytes!(concat!("MusicNowPlayingWidget/wwwroot/", $name)), $mime)),)*
+                $($name => Some((include_bytes!(concat!("../wwwroot/", $name)), $mime)),)*
                 _ => None,
             }
         }
@@ -52,7 +52,7 @@ mod tests {
             }
         }
         let mut found = vec![];
-        walk(Path::new("src/MusicNowPlayingWidget/wwwroot"), "", &mut found);
+        walk(Path::new("wwwroot"), "", &mut found);
         found.sort();
         let mut names = NAMES.to_vec();
         names.sort();

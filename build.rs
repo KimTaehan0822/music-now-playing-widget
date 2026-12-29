@@ -1,7 +1,7 @@
 //! Puts the icon, version and app manifest into the exe.
 
 fn main() {
-    const ICON: &str = "src/MusicNowPlayingWidget/app.ico";
+    const ICON: &str = "app.ico";
     println!("cargo::rerun-if-changed=build.rs");
     println!("cargo::rerun-if-changed={ICON}");
     winresource::WindowsResource::new()
