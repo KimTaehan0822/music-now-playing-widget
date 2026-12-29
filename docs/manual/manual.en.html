@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Music Now Playing Widget Manual</h1>
-<p><time datetime="2026-11-14">2026-11-14</time> · v0.3.2</p>
+<p><time datetime="2026-12-29">2026-12-29</time> · v1.0.0</p>
 <p>A widget program that shows the title, artist, album art and play time of the song you are listening to on your stream (OBS). It works with any player: Spotify, YouTube Music, Melon, Apple Music, TIDAL and more, because it reads the "now playing" information Windows already has (the same information that pops up when you press a volume key).</p>
 <p>Made by <strong>김탄2 (Kimtan2)</strong></p>
 
@@ -17,14 +17,14 @@
 <tr><td>Computer</td><td>Windows 10 (1809 or later) or Windows 11</td></tr>
 <tr><td>OBS</td><td>OBS Studio with Browser sources (confirmed on OBS Studio 32)</td></tr>
 <tr><td>Music player</td><td>A player that reports songs to Windows' "now playing" (for example the Spotify desktop app)</td></tr>
-<tr><td>Download</td><td><code>MusicNowPlayingWidget-v0.3.1.zip</code></td></tr>
+<tr><td>Download</td><td><code>MusicNowPlayingWidget-v1.0.0.zip</code></td></tr>
 </tbody></table>
 <p>There is nothing to install. You only run one exe from the unzipped folder.</p>
 </section>
 
 <section><h2>Step 1: Start the program</h2>
 <ol>
-<li><p>Unzip <code>MusicNowPlayingWidget-v0.3.1.zip</code> into any folder.</p></li>
+<li><p>Unzip <code>MusicNowPlayingWidget-v1.0.0.zip</code> into any folder.</p></li>
 <li><p>Double-click <code>MusicNowPlayingWidget.exe</code>.</p></li>
 <li><p>If a blue <strong>"Windows protected your PC"</strong> window appears, click <strong>More info → Run anyway</strong>. This warning appears because it is a free program made by an individual, without a paid Microsoft certificate.</p></li>
 <li><p>On the first run, the <strong>settings page</strong> opens in your browser. When a <strong>green music note icon</strong> appears at the bottom right of the taskbar, the program is running.</p></li>
@@ -68,6 +68,7 @@
 <tr><td>Start with Windows</td><td>When on, the program starts by itself when you sign in to Windows. It is off at first. If you move the program folder, it may stop starting with Windows, so run it once from the new place after moving it.</td></tr>
 <tr><td>Language</td><td>Automatic (Windows language) / 한국어 / English / 日本語. Changes the settings page and tray menu text.</td></tr>
 </tbody></table>
+<p>When a newer version is out, a notice with an <strong>Open release page</strong> link appears under the title of the settings page.</p>
 </section>
 
 <section><h2>Why browsers start turned off</h2>
@@ -123,7 +124,7 @@
 <tr><td>The widget doesn't appear</td><td>The song is paused, or that player is turned off</td><td>Check that the song is really playing, and that the player is on under Settings → Apps to show</td></tr>
 <tr><td>Chrome stream or video titles appear</td><td>Chrome is on under Apps to show</td><td>Turn Chrome off and save. Install YouTube Music as a Chrome app as described above</td></tr>
 <tr><td>"Port 8976 is already used by another program" appears</td><td>Another program uses the same number</td><td>Open <code>%APPDATA%\MusicNowPlayingWidget\settings.json</code> in Notepad, change the number in <code>"port": 8976</code> (for example to 8977) and start the program again. The address in OBS can stay as it is</td></tr>
-<tr><td>The settings page doesn't open</td><td>The address uses <code>127.0.0.1</code></td><td>Open it with <code>localhost</code>. Without admin rights, Windows only allows <code>localhost</code></td></tr>
+<tr><td>The settings page doesn't open</td><td>The address uses <code>127.0.0.1</code></td><td>Open it with <code>localhost</code>. To keep other websites out, the app only answers on <code>localhost</code></td></tr>
 <tr><td>No album art</td><td>The player sends no picture, or Show album art is off</td><td>Check that Show album art is on. The picture can arrive a few seconds after a song change</td></tr>
 <tr><td>Something behaves oddly</td><td>-</td><td>Tray icon → Restart. If that doesn't help, click "Refresh cache of current page" in the OBS Browser source properties</td></tr>
 </tbody></table>

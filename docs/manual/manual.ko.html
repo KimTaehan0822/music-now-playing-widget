@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Music Now Playing Widget 사용설명서</h1>
-<p><time datetime="2026-11-14">2026-11-14</time> · v0.3.2</p>
+<p><time datetime="2026-12-29">2026-12-29</time> · v1.0.0</p>
 <p>방송 화면(OBS)에 지금 듣고 있는 곡의 제목, 가수, 앨범 사진, 재생 시간을 띄워 주는 위젯 프로그램입니다. Spotify, YouTube Music, 멜론, Apple Music, TIDAL 등 어떤 플레이어로 듣든 상관없습니다. Windows가 알고 있는 "지금 재생 중" 정보(볼륨 키를 누르면 뜨는 그 정보)를 그대로 읽어 오기 때문입니다.</p>
 <p>만든 사람: <strong>김탄2</strong></p>
 
@@ -17,14 +17,14 @@
 <tr><td>컴퓨터</td><td>Windows 10(1809 이상) 또는 Windows 11</td></tr>
 <tr><td>OBS</td><td>브라우저 소스를 쓸 수 있는 OBS Studio (OBS Studio 32에서 확인)</td></tr>
 <tr><td>음악 플레이어</td><td>Windows의 "지금 재생 중"에 곡을 알려 주는 플레이어 (Spotify PC 앱 등)</td></tr>
-<tr><td>설치 파일</td><td><code>MusicNowPlayingWidget-v0.3.1.zip</code></td></tr>
+<tr><td>설치 파일</td><td><code>MusicNowPlayingWidget-v1.0.0.zip</code></td></tr>
 </tbody></table>
 <p>따로 설치할 프로그램은 없습니다. 압축을 푼 폴더의 exe 하나만 실행하면 됩니다.</p>
 </section>
 
 <section><h2>1단계: 프로그램 실행</h2>
 <ol>
-<li><p><code>MusicNowPlayingWidget-v0.3.1.zip</code>을 원하는 폴더에 압축을 풉니다.</p></li>
+<li><p><code>MusicNowPlayingWidget-v1.0.0.zip</code>을 원하는 폴더에 압축을 풉니다.</p></li>
 <li><p><code>MusicNowPlayingWidget.exe</code>를 더블클릭합니다.</p></li>
 <li><p><strong>"Windows의 PC 보호"</strong> 파란 창이 뜨면 <strong>추가 정보 → 실행</strong>을 누릅니다. 개인이 만든 무료 프로그램이라 마이크로소프트 유료 인증서가 없어서 뜨는 경고입니다.</p></li>
 <li><p>처음 실행하면 브라우저에 <strong>설정 페이지</strong>가 열립니다. 작업 표시줄 오른쪽 아래에 <strong>초록 음표 아이콘</strong>이 생기면 실행된 것입니다.</p></li>
@@ -68,6 +68,7 @@
 <tr><td>Windows 시작 시 자동 실행</td><td>켜면 Windows에 로그인할 때 프로그램이 저절로 켜집니다. 처음에는 꺼져 있습니다. 프로그램 폴더를 옮기면 자동 실행이 안 될 수 있으니, 옮긴 뒤에는 새 위치에서 한 번 직접 실행해 주세요.</td></tr>
 <tr><td>언어</td><td>자동(Windows 언어) / 한국어 / English / 日本語. 설정 페이지와 트레이 메뉴의 글자가 바뀝니다.</td></tr>
 </tbody></table>
+<p>새 버전이 나오면 설정 페이지 제목 아래에 안내와 <strong>릴리즈 페이지 열기</strong> 링크가 보입니다.</p>
 </section>
 
 <section><h2>브라우저가 처음에 꺼져 있는 이유</h2>
@@ -123,7 +124,7 @@
 <tr><td>위젯이 안 보임</td><td>곡이 일시정지 상태이거나, 그 플레이어가 꺼져 있음</td><td>곡이 실제로 재생 중인지, 설정 → 표시할 앱에서 그 플레이어가 켜져 있는지 확인</td></tr>
 <tr><td>Chrome의 방송이나 영상 제목이 뜸</td><td>표시할 앱에서 Chrome이 켜져 있음</td><td>Chrome 체크를 끄고 저장. YouTube Music은 앞의 방법대로 Chrome 앱으로 설치</td></tr>
 <tr><td>"8976번 포트를 다른 프로그램이 쓰고 있어서 시작할 수 없어요" 창이 뜸</td><td>다른 프로그램이 같은 번호를 씀</td><td><code>%APPDATA%\MusicNowPlayingWidget\settings.json</code>을 메모장으로 열어 <code>"port": 8976</code>의 숫자를 바꾸고(예: 8977) 프로그램을 다시 켬. OBS에 넣은 주소는 그대로 둬도 됨</td></tr>
-<tr><td>설정 페이지가 안 열림</td><td>주소를 <code>127.0.0.1</code>로 씀</td><td><code>localhost</code>로 열기. Windows가 관리자 권한 없이는 <code>localhost</code>만 허락함</td></tr>
+<tr><td>설정 페이지가 안 열림</td><td>주소를 <code>127.0.0.1</code>로 씀</td><td><code>localhost</code>로 열기. 다른 웹사이트가 접근하지 못하게 <code>localhost</code>만 받음</td></tr>
 <tr><td>앨범 사진이 안 나옴</td><td>플레이어가 사진을 보내지 않음, 또는 앨범 사진 보이기가 꺼짐</td><td>설정에서 앨범 사진이 켜져 있는지 확인. 사진은 곡이 바뀐 뒤 몇 초 늦게 올 수도 있음</td></tr>
 <tr><td>뭔가 이상하게 동작함</td><td>-</td><td>트레이 아이콘 → 다시 시작. 그래도 안 되면 OBS의 브라우저 소스 속성에서 "현재 페이지의 캐시 새로 고침"</td></tr>
 </tbody></table>

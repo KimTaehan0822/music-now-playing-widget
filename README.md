@@ -7,14 +7,14 @@ It works with any player: Spotify, YouTube Music, Melon, Apple Music, TIDAL and 
 It reads the "now playing" info that Windows already knows. That is the same info that pops up when you press a volume key.
 
 - Windows 10 (1809 or later) / Windows 11 only
-- Nothing to install: just run one exe
+- Nothing to install: just run one exe (about 3 MB, light on memory)
 - Three styles: card, pill and big text
 - Change colors, what is shown, and the language (한국어/English/日本語) on a settings page
 - The zip includes PDF manuals (한국어/English/日本語). Their sources are in the [`docs/manual`](docs/manual) folder
 
 ## How to use
 
-1. Download `MusicNowPlayingWidget-v0.3.2.zip` and unzip it anywhere.
+1. Download `MusicNowPlayingWidget-v1.0.0.zip` and unzip it anywhere.
 2. Double-click `MusicNowPlayingWidget.exe`.
    - **If a blue "Windows protected your PC" window appears**, click `More info` → `Run anyway`.
      The warning appears because this free, personal project has no paid Microsoft certificate.
@@ -101,6 +101,11 @@ Tell us how it went and we'll update this table.
 - **The widget doesn't show**: check that music is actually playing, and that the player is turned on under Settings → Apps to show.
 - **Something looks off**: tray icon → `Restart`. OBS widgets reconnect by themselves.
 - **Quit**: tray icon → `Quit`
+
+## For developers
+
+Written in Rust. Build the exe with `cargo build --release`.
+The part that finds the playing song is a separate library, [`music-now-playing`](crates/music-now-playing), that other Rust programs can use.
 
 ## License
 
