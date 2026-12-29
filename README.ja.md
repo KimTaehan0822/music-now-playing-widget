@@ -97,7 +97,7 @@ Windowsの「再生中」情報に曲を出すプレイヤーなら動作しま�
 
 - **「ポート8976は他のプログラムが使用中」と出る**：
   `%APPDATA%\MusicNowPlayingWidget\settings.json` をメモ帳で開き、`"port": 8976` の数字を変えて（例：8977）、アプリを再起動します。OBSに入れたファイルのアドレスはそのままで構いません。
-- **アドレスは `localhost` のまま使ってください。** `127.0.0.1` に変えると開けません（管理者権限なしでは、Windowsは `localhost` しか許可しないためです）。
+- **アドレスは `localhost` のまま使ってください。** `127.0.0.1` に変えると開けません（ほかのウェブサイトからのアクセスを防ぐため、`localhost` だけを受け付けます）。
 - **ウィジェットが表示されない**：音楽が本当に再生中か、設定 → 表示するアプリでそのプレイヤーがオンになっているか確認してください。
 - **調子がおかしいとき**：トレイアイコン → `再起動`。OBSのウィジェットは自動で再接続します。
 - **終了**：トレイアイコン → `終了`
@@ -106,7 +106,7 @@ Windowsの「再生中」情報に曲を出すプレイヤーなら動作しま�
 
 MIT。同梱しているコンポーネントのライセンスは `licenses` フォルダーにあります。
 - Pretendardフォント：SIL Open Font License 1.1（`licenses/Pretendard-OFL.txt`）
-- .NETランタイム：MIT（`licenses/dotnet-LICENSE.txt`、`licenses/dotnet-THIRD-PARTY-NOTICES.txt`）
+- Rust標準ライブラリとライブラリ：MIT（`licenses/README.txt`、`licenses/rust-libraries.txt`）
 
 ## ご注意
 

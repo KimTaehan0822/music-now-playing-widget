@@ -97,7 +97,7 @@ Windows의 "지금 재생 중" 정보에 곡을 올리는 플레이어라면 동
 
 - **"8976번 포트를 다른 프로그램이 쓰고 있어요"**:
   `%APPDATA%\MusicNowPlayingWidget\settings.json`을 메모장으로 열어 `"port": 8976`의 숫자를 바꾸고(예: 8977) 프로그램을 다시 켜요. OBS에 넣은 파일 주소는 그대로 둬도 돼요.
-- **주소는 `localhost`로 써 주세요.** `127.0.0.1`로 바꾸면 열리지 않아요(Windows가 관리자 권한 없이는 `localhost`만 허락해요).
+- **주소는 `localhost`로 써 주세요.** `127.0.0.1`로 바꾸면 열리지 않아요(다른 웹사이트가 접근하지 못하게 `localhost`만 받아요).
 - **위젯이 안 보여요**: 음악이 실제로 재생 중인지, 설정 → 표시할 앱에서 그 플레이어가 켜져 있는지 확인해요.
 - **뭔가 이상할 때**: 트레이 아이콘 → `다시 시작`. OBS 위젯은 알아서 다시 연결돼요.
 - **종료**: 트레이 아이콘 → `종료`
@@ -106,7 +106,7 @@ Windows의 "지금 재생 중" 정보에 곡을 올리는 플레이어라면 동
 
 MIT. 함께 들어 있는 구성 요소의 라이선스는 `licenses` 폴더에 있어요.
 - Pretendard 글꼴: SIL Open Font License 1.1 (`licenses/Pretendard-OFL.txt`)
-- .NET 실행 환경: MIT (`licenses/dotnet-LICENSE.txt`, `licenses/dotnet-THIRD-PARTY-NOTICES.txt`)
+- Rust 표준 라이브러리와 라이브러리: MIT (`licenses/README.txt`, `licenses/rust-libraries.txt`)
 
 ## 안내
 

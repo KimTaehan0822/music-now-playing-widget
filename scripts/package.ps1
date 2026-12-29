@@ -1,16 +1,22 @@
-# Builds dist/MusicNowPlayingWidget-v<version>.zip: a single self-contained exe plus docs and licenses.
-param([string]$Version = "0.3.2")
+# Builds dist/MusicNowPlayingWidget-v<version>.zip: a single exe plus docs and licenses.
+# The version is the one in Cargo.toml.
+param([string]$Dist)
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
-$out = Join-Path $root "dist\MusicNowPlayingWidget"
-$zip = Join-Path $root "dist\MusicNowPlayingWidget-v$Version.zip"
+if (-not $Dist) { $Dist = Join-Path $root "dist" }
+$version = [regex]::Match((Get-Content (Join-Path $root "Cargo.toml") -Raw), '(?m)^version = "(.+?)"').Groups[1].Value
+if (-not $version) { throw "No version in Cargo.toml" }
+$out = Join-Path $Dist "MusicNowPlayingWidget"
+$zip = Join-Path $Dist "MusicNowPlayingWidget-v$version.zip"
+
+# From the project folder: .cargo\config.toml there puts the C runtime inside the exe.
+Push-Location $root
+try { cargo build --release --locked } finally { Pop-Location }
+if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
 
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
-dotnet publish (Join-Path $root "src\MusicNowPlayingWidget") -c Release -r win-x64 --self-contained true `
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=false `
-  -p:DebugType=none -p:Version=$Version -o $out
-if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
-
+New-Item -ItemType Directory -Force $out | Out-Null
+Copy-Item (Join-Path $root "target\release\MusicNowPlayingWidget.exe") $out
 Copy-Item (Join-Path $root "README.md"), (Join-Path $root "README.ko.md"), (Join-Path $root "README.ja.md"), (Join-Path $root "LICENSE") $out
 Copy-Item (Join-Path $root "licenses") $out -Recurse
 Copy-Item (Join-Path $root "docs\manual\*.pdf") $out

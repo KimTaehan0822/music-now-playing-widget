@@ -97,7 +97,7 @@ Tell us how it went and we'll update this table.
 
 - **"Port 8976 is already used by another program"**:
   Open `%APPDATA%\MusicNowPlayingWidget\settings.json` in Notepad and change the number in `"port": 8976` (for example to 8977). Then restart the app. The file address in OBS can stay as it is.
-- **Use `localhost`, not `127.0.0.1`.** Without admin rights, Windows only lets the app answer on `localhost`.
+- **Use `localhost`, not `127.0.0.1`.** To keep other websites out, the app only answers on `localhost`.
 - **The widget doesn't show**: check that music is actually playing, and that the player is turned on under Settings → Apps to show.
 - **Something looks off**: tray icon → `Restart`. OBS widgets reconnect by themselves.
 - **Quit**: tray icon → `Quit`
@@ -106,7 +106,7 @@ Tell us how it went and we'll update this table.
 
 MIT. Licenses for bundled components are in the `licenses` folder.
 - Pretendard font: SIL Open Font License 1.1 (`licenses/Pretendard-OFL.txt`)
-- .NET runtime: MIT (`licenses/dotnet-LICENSE.txt`, `licenses/dotnet-THIRD-PARTY-NOTICES.txt`)
+- Rust standard library and libraries: MIT (`licenses/README.txt`, `licenses/rust-libraries.txt`)
 
 ## Notice
 
