@@ -1,0 +1,24 @@
+[package]
+name = "music-now-playing"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Tells which song is playing on Windows, whatever the player"
+publish = false
+
+[dependencies]
+serde = { workspace = true }
+windows = { workspace = true, features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_Graphics_Imaging",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Variant",
+    "Win32_UI_WindowsAndMessaging",
+] }

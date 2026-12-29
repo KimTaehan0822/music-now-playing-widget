@@ -1,0 +1,46 @@
+[workspace]
+members = ["crates/music-now-playing"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows = "0.101"
+
+[package]
+name = "music-now-playing-widget"
+version = "0.3.2"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "MusicNowPlayingWidget"
+path = "src/main.rs"
+
+[dependencies]
+music-now-playing = { path = "crates/music-now-playing" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+windows = { workspace = true, features = [
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
